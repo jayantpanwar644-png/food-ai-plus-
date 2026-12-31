@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-[#080908] text-[#F5F5F0] font-sans selection:bg-[#F26B27]/30 selection:text-white;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Dark luxury custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #272d27;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f26b27;
+}
+
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  z-index: 1;
+  background: #0b0d0b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

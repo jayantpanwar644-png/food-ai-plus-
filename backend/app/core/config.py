@@ -58,9 +58,11 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL")
     @classmethod
     def normalize_db_url(cls, value: str) -> str:
-        # Handle Heroku/Render style postgres:// URLs cleanly
+        # Handle Heroku/Render/Supabase postgres:// and postgresql:// URLs cleanly using psycopg v3
         if value.startswith("postgres://"):
             return value.replace("postgres://", "postgresql+psycopg://", 1)
+        if value.startswith("postgresql://"):
+            return value.replace("postgresql://", "postgresql+psycopg://", 1)
         return value
 
     @property

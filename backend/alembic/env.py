@@ -34,10 +34,16 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     url = config.get_main_option("sqlalchemy.url") or ""
+    connect_args = {}
+    if "pooler.supabase.com" in url and ":6543" in url:
+        # Supabase Transaction Pooler (PgBouncer): disable psycopg3 prepared statements
+        connect_args["prepare_threshold"] = None
+
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=connect_args,
     )
 
     with connectable.connect() as connection:
