@@ -23,7 +23,16 @@ import type {
   User,
 } from "@/types";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+export function normalizeApiBaseUrl(raw?: string): string {
+  const cleaned = (raw || "").trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, "");
+  if (!cleaned) return "/api";
+  if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
+    return cleaned.endsWith("/api") ? cleaned : `${cleaned}/api`;
+  }
+  return cleaned;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

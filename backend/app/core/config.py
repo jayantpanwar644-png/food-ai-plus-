@@ -79,7 +79,12 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins: List[str] = []
+        for item in self.CORS_ORIGINS.split(","):
+            cleaned = item.strip().strip('"').strip("'").rstrip("/")
+            if cleaned and cleaned not in origins:
+                origins.append(cleaned)
+        return origins
 
     @property
     def upload_path(self) -> Path:

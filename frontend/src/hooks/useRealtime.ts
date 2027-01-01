@@ -6,7 +6,12 @@ export interface RealtimeEvent {
 }
 
 export function buildWebSocketUrl(path: "/ws" | "/ws/public", token?: string | null): string {
-  const apiBase = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+  const raw = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, "");
+  const apiBase = !raw
+    ? "/api"
+    : (raw.startsWith("http://") || raw.startsWith("https://")) && !raw.endsWith("/api")
+    ? `${raw}/api`
+    : raw;
   let wsBase: string;
   if (apiBase.startsWith("http://")) {
     wsBase = "ws://" + apiBase.slice("http://".length);
