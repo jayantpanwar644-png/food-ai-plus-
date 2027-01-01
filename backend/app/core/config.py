@@ -1,4 +1,5 @@
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import List
 
@@ -58,12 +59,23 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL")
     @classmethod
     def normalize_db_url(cls, value: str) -> str:
+        # Clean stray whitespace/quotes pasted into hosting dashboards
+        cleaned = (value or "").strip().strip('"').strip("'")
         # Handle Heroku/Render/Supabase postgres:// and postgresql:// URLs cleanly using psycopg v3
-        if value.startswith("postgres://"):
-            return value.replace("postgres://", "postgresql+psycopg://", 1)
-        if value.startswith("postgresql://"):
-            return value.replace("postgresql://", "postgresql+psycopg://", 1)
-        return value
+        if cleaned.startswith("postgres://"):
+            cleaned = cleaned.replace("postgres://", "postgresql+psycopg://", 1)
+        elif cleaned.startswith("postgresql://"):
+            cleaned = cleaned.replace("postgresql://", "postgresql+psycopg://", 1)
+
+        if os.getenv("RENDER") == "true" and (
+            not cleaned or "127.0.0.1:5432" in cleaned or "localhost:5432" in cleaned
+        ):
+            raise ValueError(
+                "DATABASE_URL is not configured on Render (it is empty or still set to 127.0.0.1:5432). "
+                "Open Render Dashboard -> your service -> Environment -> set DATABASE_URL to your "
+                "Render PostgreSQL Internal URL or Supabase Transaction Pooler URL (port 6543, ?sslmode=require)."
+            )
+        return cleaned
 
     @property
     def cors_origins_list(self) -> List[str]:

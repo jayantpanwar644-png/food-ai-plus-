@@ -1,0 +1,33 @@
+# Render Blueprint for FoodBridge AI (auto-creates PostgreSQL and injects DATABASE_URL)
+databases:
+  - name: foodbridge-db
+    databaseName: foodbridge_ai
+    user: foodbridge
+    region: ohio
+    plan: free
+
+services:
+  - type: web
+    name: foodbridge-backend
+    runtime: docker
+    rootDir: backend
+    region: ohio
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: foodbridge-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: EXPOSE_RESET_TOKEN_IN_RESPONSE
+        value: "false"
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,http://localhost:5174
+      - key: ADMIN_EMAIL
+        value: admin@foodbridge.ai
+      - key: ADMIN_PASSWORD
+        sync: false
