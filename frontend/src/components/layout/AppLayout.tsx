@@ -8,6 +8,7 @@ import {
   Leaf,
   LogOut,
   Menu,
+  MessageSquareHeart,
   Package,
   PlusCircle,
   ShieldCheck,
@@ -45,6 +46,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode; title?: string }> 
         { to: "/tracking", label: "Live Tracking", icon: Truck },
         { to: "/history", label: "Donation History", icon: History },
         { to: "/notifications", label: "Notifications", icon: Bell, badge: unreadCount },
+        { to: "/feedback", label: "Feedback", icon: MessageSquareHeart },
         { to: "/profile", label: "Profile", icon: UserCircle },
       ]
     : isDelivery
@@ -53,6 +55,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode; title?: string }> 
         { to: "/tracking", label: "Pickup & Delivery", icon: Truck },
         { to: "/history", label: "Delivery History", icon: History },
         { to: "/notifications", label: "Notifications", icon: Bell, badge: unreadCount },
+        { to: "/feedback", label: "Feedback", icon: MessageSquareHeart },
         { to: "/profile", label: "Profile", icon: UserCircle },
       ]
     : [
@@ -63,6 +66,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode; title?: string }> 
         { to: "/tracking", label: "Pickup Tracking", icon: Truck },
         { to: "/history", label: "Donation History", icon: History },
         { to: "/notifications", label: "Notifications", icon: Bell, badge: unreadCount },
+        { to: "/feedback", label: "Feedback", icon: MessageSquareHeart },
         { to: "/profile", label: "Profile", icon: UserCircle },
       ];
 

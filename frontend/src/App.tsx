@@ -9,6 +9,7 @@ import { DeliveryDashboardPage } from "@/pages/DeliveryDashboardPage";
 import { DonateFoodPage } from "@/pages/DonateFoodPage";
 import { DonationDetailsPage } from "@/pages/DonationDetailsPage";
 import { DonorDashboardPage } from "@/pages/DonorDashboardPage";
+import { FeedbackPage } from "@/pages/FeedbackPage";
 import { HistoryPage } from "@/pages/HistoryPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
@@ -151,6 +152,14 @@ export const App: React.FC = () => (
           element={
             <ProtectedRoute allowedRoles={["donor", "ngo", "delivery", "admin"]}>
               <NotificationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/feedback"
+          element={
+            <ProtectedRoute allowedRoles={["donor", "ngo", "delivery", "admin"]}>
+              <FeedbackPage />
             </ProtectedRoute>
           }
         />

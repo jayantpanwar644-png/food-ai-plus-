@@ -149,7 +149,7 @@ export const AdminDashboardPage: React.FC = () => {
     { id: "donations", label: "Donations", icon: Package, badge: donations.length },
     { id: "requirements", label: "NGO Needs", icon: ClipboardList, badge: requirements.length },
     { id: "deliveries", label: "Deliveries", icon: Truck, badge: deliveries.length },
-    { id: "issues", label: "Reported Issues", icon: AlertTriangle, badge: overview?.open_issues || 0 },
+    { id: "issues", label: "Issues & Feedback", icon: AlertTriangle, badge: overview?.open_issues || 0 },
     { id: "activity", label: "Activity Log", icon: Activity },
   ];
 
@@ -541,7 +541,7 @@ export const AdminDashboardPage: React.FC = () => {
             {tab === "issues" && (
               <Card>
                 <CardHeader>
-                  <h3 className="font-display text-lg font-semibold text-[#F5F5F0]">Reported Problems & Contact Inquiries</h3>
+                  <h3 className="font-display text-lg font-semibold text-[#F5F5F0]">Feedback, Reported Problems &amp; Contact Inquiries</h3>
                 </CardHeader>
                 <CardContent>
                   {issues.length === 0 ? (
